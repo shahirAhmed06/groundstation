@@ -1,0 +1,2 @@
+skyfield>=1.54
+PyYAML>=6.0

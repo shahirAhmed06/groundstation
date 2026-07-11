@@ -1,0 +1,44 @@
+# Ground station configuration.
+# The station location drives pass prediction — city-level precision is
+# plenty. Replace it with yours.
+
+station:
+  name: east-lansing
+  lat: 42.7370          # East Lansing, MI
+  lon: -84.4839
+  alt_m: 264
+  timezone: America/Detroit
+
+passes:
+  aos_elevation_deg: 5     # consider a pass "started" above this
+  min_peak_elevation_deg: 20   # skip passes that never climb above this
+
+sdr:
+  driver: rtlsdr        # SoapySDR driver key / satdump source
+  sample_rate: 1024000
+  gain: 45
+  ppm: 0                # set after measuring your dongle's offset
+
+paths:
+  data: data            # captures, decoded images, TLE cache live here
+
+# The 2026 situation: NOAA's analog APT satellites (15/18/19) were all
+# decommissioned in 2025 — the analog era is over. The active 137 MHz
+# imagery satellites are Russia's Meteor-M series, transmitting digital
+# LRPT (QPSK @ 72k). Frequencies occasionally change between 137.9 and
+# 137.1 MHz when operators switch transmitters — if decodes fail, check
+# current status (e.g. the SatDump community / r/RTLSDR) and update here.
+satellites:
+  - name: "METEOR-M2 4"
+    norad_id: 59051
+    freq_hz: 137900000
+    mode: lrpt
+    satdump_pipeline: meteor_m2-x_lrpt
+    enabled: true
+
+  - name: "METEOR-M2 3"
+    norad_id: 57166
+    freq_hz: 137900000     # weaker signal: its antenna never fully deployed
+    mode: lrpt
+    satdump_pipeline: meteor_m2-x_lrpt
+    enabled: true
